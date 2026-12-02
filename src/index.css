@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --canvas-bg: #f7f9fb;
+  --canvas-dot: #94a3b8;
+}
+
+[data-theme="dark"] {
+  --canvas-bg: #0b1220;
+  --canvas-dot: #334155;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Technical drafting dot-grid pattern */
+.bg-dot-pattern {
+  background-color: var(--canvas-bg);
+  background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Dark theme architectural surface overrides */
+[data-theme="dark"] .studio-shell {
+  background-color: #090e1a;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .studio-shell aside,
+[data-theme="dark"] .studio-shell header,
+[data-theme="dark"] .studio-shell .bg-white {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .studio-shell .bg-white\/95,
+[data-theme="dark"] .studio-shell .bg-white\/90,
+[data-theme="dark"] .studio-shell .bg-white\/85,
+[data-theme="dark"] .studio-shell .bg-white\/80 {
+  background-color: rgba(15, 23, 42, 0.94);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .studio-shell .bg-white\/65,
+[data-theme="dark"] .studio-shell .bg-white\/50,
+[data-theme="dark"] .studio-shell .bg-white\/40,
+[data-theme="dark"] .studio-shell .bg-white\/35 {
+  background-color: rgba(15, 23, 42, 0.55);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .studio-shell .bg-slate-50,
+[data-theme="dark"] .studio-shell .bg-slate-100 {
+  background-color: #162033;
+}
+
+[data-theme="dark"] .studio-shell .hover\:bg-slate-50:hover,
+[data-theme="dark"] .studio-shell .hover\:bg-slate-50\/80:hover,
+[data-theme="dark"] .studio-shell .hover\:bg-slate-100:hover,
+[data-theme="dark"] .studio-shell .hover\:bg-sky-50:hover,
+[data-theme="dark"] .studio-shell .hover\:bg-sky-50\/40:hover {
+  background-color: #1e293b;
+}
+
+[data-theme="dark"] .studio-shell .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .studio-shell .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+}
+
+[data-theme="dark"] .studio-shell .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.14);
+  color: #7dd3fc;
+}
+
+[data-theme="dark"] .studio-shell .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .studio-shell .border-slate-300,
+[data-theme="dark"] .studio-shell .border-slate-200 {
+  border-color: #273449;
+}
+
+[data-theme="dark"] .studio-shell .divide-slate-300 > :not(:last-child),
+[data-theme="dark"] .studio-shell .divide-slate-200 > :not(:last-child) {
+  border-color: #273449;
+}
+
+[data-theme="dark"] .studio-shell .text-\[\#0F172A\],
+[data-theme="dark"] .studio-shell .text-slate-800,
+[data-theme="dark"] .studio-shell .text-slate-700 {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .studio-shell .text-slate-600,
+[data-theme="dark"] .studio-shell .text-slate-500,
+[data-theme="dark"] .studio-shell .text-slate-400 {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .studio-shell input,
+[data-theme="dark"] .studio-shell select,
+[data-theme="dark"] .studio-shell textarea {
+  background-color: #0b1220;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
